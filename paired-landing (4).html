@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paired - Серйозні знайомства</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coral: #FF6B6B;
+            --deep-navy: #6B4CE6;
+            --purple-dark: #5A3DB8;
+            --purple-light: #8B7AE8;
+            --cream: #FFF8F0;
+            --sage: #A8C5B4;
+            --gold: #D4AF37;
+            --soft-gray: #E8E8E8;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: #1A1F3A;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(107, 76, 230, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(107, 76, 230, 0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Crimson Pro', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0EBFF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-icon::before {
+            content: '♥';
+            font-size: 22px;
+            color: var(--deep-navy);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #F0EBFF;
+        }
+
+        .nav-cta {
+            background: var(--white);
+            padding: 10px 25px;
+            border-radius: 25px;
+            color: var(--deep-navy) !important;
+            font-weight: 600;
+        }
+
+        .nav-cta:hover {
+            background: #F0EBFF;
+            color: var(--purple-dark) !important;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .nav-logo {
+                font-size: 24px;
+            }
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+            }
+
+            .logo-icon::before {
+                font-size: 18px;
+            }
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6B4CE6 0%, #8B7AE8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(240, 235, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-family: 'Crimson Pro', serif;
+            font-size: 72px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .hero-logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0EBFF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.4);
+        }
+
+        .hero-logo-icon::before {
+            content: '♥';
+            font-size: 50px;
+            color: var(--deep-navy);
+        }
+
+        .tagline {
+            font-family: 'Crimson Pro', serif;
+            font-size: 32px;
+            font-weight: 300;
+            color: var(--white);
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--deep-navy);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.4);
+            background: #F0EBFF;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--deep-navy);
+            transform: translateY(-3px);
+        }
+
+        .ratings {
+            margin-top: 60px;
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .rating-item {
+            text-align: center;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 28px;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .rating-text {
+            color: var(--white);
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .rating-count {
+            color: var(--white);
+            font-size: 14px;
+            margin-top: 5px;
+            opacity: 0.7;
+        }
+
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 52px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1A1F3A;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: #1A1F3A;
+            opacity: 0.7;
+            margin-bottom: 80px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(26, 31, 58, 0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(26, 31, 58, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(26, 31, 58, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1A1F3A;
+        }
+
+        .feature-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #1A1F3A;
+            opacity: 0.8;
+        }
+
+        .stat-section {
+            background: linear-gradient(135deg, #E8E0FF 0%, #F5F2FF 100%);
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(107, 76, 230, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .stat-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 96px;
+            font-weight: 700;
+            color: #6B4CE6;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .stat-text {
+            font-size: 28px;
+            color: #1A1F3A;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(26, 31, 58, 0.1);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--coral), var(--sage));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .testimonial-info {
+            text-align: left;
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            font-size: 18px;
+            color: #1A1F3A;
+            margin-bottom: 3px;
+        }
+
+        .testimonial-age {
+            font-size: 14px;
+            color: #1A1F3A;
+            opacity: 0.6;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #1A1F3A;
+            opacity: 0.85;
+            font-style: italic;
+            text-align: left;
+        }
+
+        .pricing-section {
+            background: linear-gradient(135deg, #6B4CE6 0%, #5A3DB8 100%);
+            padding: 100px 20px;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(107, 76, 230, 0.3);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid var(--white);
+            transform: scale(1.05);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--white);
+            color: var(--deep-navy);
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .plan-name {
+            font-family: 'Crimson Pro', serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1A1F3A;
+        }
+
+        .plan-price {
+            font-size: 56px;
+            font-weight: 700;
+            color: #6B4CE6;
+            margin-bottom: 10px;
+        }
+
+        .plan-period {
+            font-size: 18px;
+            color: #1A1F3A;
+            opacity: 0.6;
+            margin-bottom: 30px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            font-size: 16px;
+            color: #1A1F3A;
+            border-bottom: 1px solid var(--soft-gray);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .checkmark {
+            color: #6B4CE6;
+            font-weight: bold;
+        }
+
+        .safety-section {
+            background: linear-gradient(135deg, #FFE8F0 0%, #FFF0F5 100%);
+        }
+
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+            margin-top: 60px;
+        }
+
+        .safety-item {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .safety-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        .safety-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1A1F3A;
+        }
+
+        .safety-text {
+            font-size: 15px;
+            color: #1A1F3A;
+            opacity: 0.75;
+            line-height: 1.5;
+        }
+
+        .download-section {
+            background: linear-gradient(135deg, #A8E6CF 0%, #C5F5E3 100%);
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .download-section .section-title {
+            color: #1A1F3A;
+        }
+
+        .download-section .section-subtitle {
+            color: #1A1F3A;
+            opacity: 0.8;
+        }
+
+        .qr-codes {
+            display: flex;
+            gap: 60px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 60px;
+        }
+
+        .qr-item {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(107, 76, 230, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .qr-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(107, 76, 230, 0.3);
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border: 8px solid #6B4CE6;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .qr-placeholder {
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, #6B4CE6 20%, transparent 20%),
+                linear-gradient(#6B4CE6 20%, transparent 20%),
+                linear-gradient(90deg, #6B4CE6 20%, transparent 20%),
+                linear-gradient(#6B4CE6 20%, transparent 20%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 0, 10px 10px, 10px 10px;
+        }
+
+        .store-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1A1F3A;
+            margin-bottom: 8px;
+        }
+
+        .store-subtitle {
+            font-size: 14px;
+            color: #1A1F3A;
+            opacity: 0.7;
+        }
+
+        footer {
+            background: var(--deep-navy);
+            padding: 60px 20px 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Crimson Pro', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            color: var(--white);
+            opacity: 0.8;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .disclaimer {
+            font-size: 13px;
+            color: var(--white);
+            opacity: 0.5;
+            line-height: 1.6;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 48px;
+            }
+
+            .hero-logo-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+            .hero-logo-icon::before {
+                font-size: 36px;
+            }
+
+            .tagline {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 38px;
+            }
+
+            .stat-number {
+                font-size: 64px;
+            }
+
+            .stat-text {
+                font-size: 22px;
+            }
+
+            .ratings {
+                gap: 30px;
+            }
+
+            .qr-codes {
+                gap: 40px;
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--white);
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--white);
+            border-radius: 50%;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes scroll {
+            0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="nav-logo">
+                <div class="logo-icon"></div>
+                Paired
+            </a>
+            <div class="nav-links">
+                <a href="#about">Про додаток</a>
+                <a href="#features">Можливості</a>
+                <a href="#reviews">Відгуки</a>
+                <a href="#safety">Безпека</a>
+                <a href="#pricing">Тарифи</a>
+                <a href="#download" class="nav-cta">Завантажити</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1 class="logo">
+                <div class="hero-logo-icon"></div>
+                Paired
+            </h1>
+            <p class="tagline">Серйозні знайомства починаються тут</p>
+            
+            <div class="ratings">
+                <div class="rating-item">
+                    <div class="stars">★★★★☆</div>
+                    <div class="rating-text">4.4★ App Store</div>
+                    <div class="rating-count">12,000+ відгуків</div>
+                </div>
+                <div class="rating-item">
+                    <div class="stars">★★★★★</div>
+                    <div class="rating-text">4.5★ Google Play</div>
+                    <div class="rating-count">20,000+ відгуків</div>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#download" class="btn btn-primary">Завантажити додаток</a>
+                <a href="#features" class="btn btn-secondary">Дізнатися більше</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" style="background: white; padding: 120px 20px;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Що таке Paired?</h2>
+            <p class="section-subtitle">Додаток для знайомств, створений для серйозних стосунків</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 60px; margin-top: 80px; align-items: center;">
+                <div style="text-align: left;">
+                    <div style="font-size: 72px; margin-bottom: 30px;">💑</div>
+                    <h3 style="font-family: 'Crimson Pro', serif; font-size: 36px; font-weight: 700; color: #1A1F3A; margin-bottom: 25px;">Не для одноразових зустрічей</h3>
+                    <p style="font-size: 18px; line-height: 1.8; color: #1A1F3A; opacity: 0.8; margin-bottom: 20px;">
+                        Paired — це платформа для тих, хто шукає справжні, серйозні стосунки. Ми допомагаємо людям знаходити партнерів на основі сумісності, спільних інтересів та справжніх намірів.
+                    </p>
+                    <p style="font-size: 18px; line-height: 1.8; color: #1A1F3A; opacity: 0.8;">
+                        Кожен користувач проходить верифікацію, щоб ви могли бути впевнені, що спілкуєтеся зі справжніми людьми з такими ж серйозними намірами, як у вас.
+                    </p>
+                </div>
+                
+                <div style="text-align: left;">
+                    <div style="font-size: 72px; margin-bottom: 30px;">🎯</div>
+                    <h3 style="font-family: 'Crimson Pro', serif; font-size: 36px; font-weight: 700; color: #1A1F3A; margin-bottom: 25px;">Як це працює</h3>
+                    <ul style="list-style: none; font-size: 18px; line-height: 2; color: #1A1F3A;">
+                        <li style="margin-bottom: 15px; display: flex; align-items: start; gap: 15px;">
+                            <span style="color: #6B4CE6; font-weight: bold; font-size: 24px; flex-shrink: 0;">1</span>
+                            <span style="opacity: 0.8;">Створіть профіль та пройдіть верифікацію</span>
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: start; gap: 15px;">
+                            <span style="color: #6B4CE6; font-weight: bold; font-size: 24px; flex-shrink: 0;">2</span>
+                            <span style="opacity: 0.8;">Вкажіть свої інтереси та намір знайомств</span>
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: start; gap: 15px;">
+                            <span style="color: #6B4CE6; font-weight: bold; font-size: 24px; flex-shrink: 0;">3</span>
+                            <span style="opacity: 0.8;">Отримуйте підбірки профілів на основі сумісності</span>
+                        </li>
+                        <li style="display: flex; align-items: start; gap: 15px;">
+                            <span style="color: #6B4CE6; font-weight: bold; font-size: 24px; flex-shrink: 0;">4</span>
+                            <span style="opacity: 0.8;">Розпочинайте розмови з icebreakers</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <h2 class="section-title">Чому Paired?</h2>
+        <p class="section-subtitle">Знайомства, створені для тих, хто шукає справжні стосунки</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">✓</div>
+                <h3 class="feature-title">Верифікація</h3>
+                <p class="feature-description">Обов'язкова верифікація через пошту або номер телефону. Доступна фото верифікація для додаткової безпеки.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💚</div>
+                <h3 class="feature-title">Сумісність за інтересами</h3>
+                <p class="feature-description">Знаходьте людей, з якими у вас є спільні інтереси та цінності. Підбір на основі того, що для вас важливо.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Фільтри за намірами</h3>
+                <p class="feature-description">Шукайте людей з такими ж намірами знайомств. Серйозні стосунки для тих, хто готовий.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3 class="feature-title">Icebreakers</h3>
+                <p class="feature-description">Розпочинайте розмови легко та природно з готовими темами для обговорення.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3 class="feature-title">Підбірки профілів</h3>
+                <p class="feature-description">Персоналізовані добірки людей, які вам підходять на основі ваших вподобань.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3 class="feature-title">Безпека</h3>
+                <p class="feature-description">Інструменти модерації: report, block, перевірка профілів та правила спільноти.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stat Section -->
+    <div class="stat-section" id="reviews">
+        <div class="stat-content">
+            <div class="stat-number">64%</div>
+            <p class="stat-text">користувачів зазначили, що вже в перший тиждень їм було легше почати розмову в додатку</p>
+
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">S</div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">Sarah</div>
+                            <div class="testimonial-age">28 років</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"Нарешті додаток, де люди справді хочуть спілкуватися. Розмови почалися з першого дня!"</p>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #6B8EFF, #8E68FF);">M</div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">Michael</div>
+                            <div class="testimonial-age">32 роки</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"Icebreakers дійсно працюють. Більше не потрібно мучитися з першим повідомленням."</p>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #FFB84D, #FF8E53);">E</div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">Emily</div>
+                            <div class="testimonial-age">26 років</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"Приємно, що всі тут з серйозними намірами. Нарешті знайомства без ігор."</p>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #4ECDC4, #44A08D);">J</div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">James</div>
+                            <div class="testimonial-age">30 років</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"Верифікація дає відчуття безпеки. Знаю, що розмовляю зі справжніми людьми."</p>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #F093FB, #F5576C);">A</div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">Amanda</div>
+                            <div class="testimonial-age">29 років</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"Підбірки профілів справді підібрані за інтересами. Знайшла багато спільного з людьми."</p>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, #FA709A, #FEE140);">D</div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">David</div>
+                            <div class="testimonial-age">34 роки</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"Фільтри за намірами економлять купу часу. Всі, з ким я спілкуюся, шукають стосунки."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Safety Section -->
+    <section class="safety-section" id="safety">
+        <h2 class="section-title">Ваша безпека — наш пріоритет</h2>
+        <p class="section-subtitle">Ми створили безпечне середовище для знайомств</p>
+
+        <div class="safety-grid">
+            <div class="safety-item">
+                <div class="safety-icon">🔒</div>
+                <h3 class="safety-title">Верифікація</h3>
+                <p class="safety-text">Обов'язкова верифікація через email або телефон + опціональна фото верифікація</p>
+            </div>
+
+            <div class="safety-item">
+                <div class="safety-icon">👁️</div>
+                <h3 class="safety-title">Модерація</h3>
+                <p class="safety-text">Активна перевірка профілів та дотримання правил спільноти</p>
+            </div>
+
+            <div class="safety-item">
+                <div class="safety-icon">🚫</div>
+                <h3 class="safety-title">Report & Block</h3>
+                <p class="safety-text">Миттєві інструменти для блокування та звітності про підозрілу активність</p>
+            </div>
+
+            <div class="safety-item">
+                <div class="safety-icon">📜</div>
+                <h3 class="safety-title">Правила спільноти</h3>
+                <p class="safety-text">Чіткі правила поведінки для створення комфортного середовища</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <div class="pricing-section" id="pricing">
+        <h2 class="section-title" style="color: var(--cream);">Оберіть свій план</h2>
+        <p class="section-subtitle" style="color: var(--cream); opacity: 0.85;">Почніть безкоштовно або отримайте більше можливостей з Plus</p>
+
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <h3 class="plan-name">Базовий</h3>
+                <div class="plan-price">$0</div>
+                <div class="plan-period">назавжди</div>
+                <ul class="plan-features">
+                    <li><span class="checkmark">✓</span> Створення профілю</li>
+                    <li><span class="checkmark">✓</span> Перегляд профілів</li>
+                    <li><span class="checkmark">✓</span> Базові фільтри</li>
+                    <li><span class="checkmark">✓</span> Icebreakers</li>
+                    <li><span class="checkmark">✓</span> Сумісність за інтересами</li>
+                    <li><span class="checkmark">✓</span> Обмежена кількість лайків</li>
+                </ul>
+                <a href="#download" class="btn btn-secondary" style="width: 100%;">Розпочати</a>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="plan-badge">НАЙКРАЩЕ</div>
+                <h3 class="plan-name">Plus</h3>
+                <div class="plan-price">$14.99</div>
+                <div class="plan-period">на місяць</div>
+                <ul class="plan-features">
+                    <li><span class="checkmark">✓</span> Все з базового плану</li>
+                    <li><span class="checkmark">✓</span> Unlimited likes</li>
+                    <li><span class="checkmark">✓</span> Розширені фільтри</li>
+                    <li><span class="checkmark">✓</span> Read receipts</li>
+                    <li><span class="checkmark">✓</span> Profile boost 1 раз на тиждень</li>
+                    <li><span class="checkmark">✓</span> Пріоритетна підтримка</li>
+                </ul>
+                <a href="#download" class="btn btn-primary" style="width: 100%;">Оновити до Plus</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Section -->
+    <section class="download-section" id="download">
+        <h2 class="section-title">Завантажте Paired</h2>
+        <p class="section-subtitle">Доступно на iOS та Android</p>
+
+        <div class="qr-codes">
+            <div class="qr-item">
+                <div class="qr-code">
+                    <div class="qr-placeholder"></div>
+                </div>
+                <div class="store-name">App Store</div>
+                <div class="store-subtitle">Для iPhone та iPad</div>
+            </div>
+
+            <div class="qr-item">
+                <div class="qr-code">
+                    <div class="qr-placeholder"></div>
+                </div>
+                <div class="store-name">Google Play</div>
+                <div class="store-subtitle">Для Android пристроїв</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Paired</div>
+            <p class="footer-text">
+                Додаток для серйозних знайомств на ринку США.<br>
+                Знайдіть когось особливого. Почніть сьогодні.
+            </p>
+
+            <div style="margin: 30px 0;">
+                <a href="https://pairedapp.com" style="color: var(--white); font-size: 18px; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--white); padding-bottom: 3px;">pairedapp.com</a>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; margin: 50px 0; text-align: left; max-width: 900px; margin-left: auto; margin-right: auto;">
+                <div>
+                    <h3 style="color: var(--white); font-size: 18px; font-weight: 700; margin-bottom: 20px;">Навігація</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <a href="#about" style="color: var(--white); opacity: 0.7; text-decoration: none; font-size: 15px; transition: opacity 0.3s;">Про додаток</a>
+                        <a href="#features" style="color: var(--white); opacity: 0.7; text-decoration: none; font-size: 15px; transition: opacity 0.3s;">Можливості</a>
+                        <a href="#reviews" style="color: var(--white); opacity: 0.7; text-decoration: none; font-size: 15px; transition: opacity 0.3s;">Відгуки</a>
+                        <a href="#safety" style="color: var(--white); opacity: 0.7; text-decoration: none; font-size: 15px; transition: opacity 0.3s;">Безпека</a>
+                        <a href="#pricing" style="color: var(--white); opacity: 0.7; text-decoration: none; font-size: 15px; transition: opacity 0.3s;">Тарифи</a>
+                        <a href="#download" style="color: var(--white); opacity: 0.7; text-decoration: none; font-size: 15px; transition: opacity 0.3s;">Завантажити</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="color: var(--white); font-size: 18px; font-weight: 700; margin-bottom: 20px;">Безпека</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="color: var(--white); opacity: 0.7; font-size: 14px; line-height: 1.6;">✓ Верифікація профілів</div>
+                        <div style="color: var(--white); opacity: 0.7; font-size: 14px; line-height: 1.6;">✓ Модерація контенту</div>
+                        <div style="color: var(--white); opacity: 0.7; font-size: 14px; line-height: 1.6;">✓ Інструменти блокування</div>
+                        <div style="color: var(--white); opacity: 0.7; font-size: 14px; line-height: 1.6;">✓ Правила спільноти</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="color: var(--white); font-size: 18px; font-weight: 700; margin-bottom: 20px;">Рейтинги</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="color: var(--white); opacity: 0.8; font-size: 14px; line-height: 1.6;">
+                            <div style="color: #FFD700; margin-bottom: 5px;">★★★★☆ 4.4</div>
+                            App Store (12,000+ відгуків)
+                        </div>
+                        <div style="color: var(--white); opacity: 0.8; font-size: 14px; line-height: 1.6;">
+                            <div style="color: #FFD700; margin-bottom: 5px;">★★★★★ 4.5</div>
+                            Google Play (20,000+ відгуків)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="disclaimer">
+                Paired не гарантує match або побачення. Додаток не може обіцяти, що ви точно знайдете кохання. 
+                Результати можуть відрізнятися в залежності від вашої активності та вподобань. 
+                Внутрішнє дослідження: self-reported, n=2,100 нових користувачів. 
+                Paired є зареєстрованою торговою маркою. iOS та Android є торговими марками Apple Inc. та Google LLC відповідно.
+                <br><br>
+                © 2024 Paired. Всі права захищені.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
